@@ -2,7 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { DM_Sans, Space_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
-import { personalInfo } from "./resume";
+import { aboutInfo, personalInfo } from "./resume";
 import { ThemeToggle } from "./components/ThemeToggle";
 
 const dmSans = DM_Sans({
@@ -17,9 +17,8 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata = {
-  title: "Cornelius Venti — Senior Full Stack Engineer",
-  description:
-    "Senior Full Stack Engineer with 6+ years of experience architecting distributed Go services, high-concurrency Python backends, and performant React 19 interfaces. Specialist in asynchronous ETL pipelines and AI-driven development.",
+  title: "Cornelius Venti — Full Stack Engineer",
+  description: aboutInfo.description[0],
   authors: [{ name: personalInfo.name, url: personalInfo.links.portfolio }],
   creator: personalInfo.name,
   publisher: personalInfo.name,
@@ -36,16 +35,14 @@ export const metadata = {
     type: "profile",
     locale: "en_US",
     url: personalInfo.links.portfolio,
-    title: "Cornelius Venti — Senior Full Stack Engineer",
-    description:
-      "Senior Full Stack Engineer with 6+ years of experience architecting distributed Go services, high-concurrency Python backends, and performant React 19 interfaces. Specialist in asynchronous ETL pipelines and AI-driven development.",
+    title: "Cornelius Venti — Full Stack Engineer",
+    description: aboutInfo.description[0],
     siteName: "corneliusventi.dev",
   },
   twitter: {
     card: "summary",
-    title: "Cornelius Venti — Senior Full Stack Engineer",
-    description:
-      "Senior Full Stack Engineer with 6+ years of experience architecting distributed Go services, high-concurrency Python backends, and performant React 19 interfaces. Specialist in asynchronous ETL pipelines and AI-driven development.",
+    title: "Cornelius Venti — Full Stack Engineer",
+    description: aboutInfo.description[0],
   },
   alternates: {
     canonical: personalInfo.links.portfolio,

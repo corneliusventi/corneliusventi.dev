@@ -2,6 +2,7 @@ import Link from "next/link";
 import React from "react";
 import {
   personalInfo,
+  aboutInfo,
   projects,
   experiences,
   skillGroups,
@@ -9,23 +10,21 @@ import {
 import { CopyEmail } from "./components/CopyEmail";
 
 export default function Home() {
-  // Explicitly curate and reorder the top 3 projects
+  // Explicitly curate and reorder the top projects
   const curatedProjects = [
-    projects.find((p) => p.name.toLowerCase() === "siftlyapi"),
     projects.find((p) => p.name.toLowerCase() === "preces"),
     projects.find((p) => p.name.toLowerCase() === "jobsh"),
   ].filter((p): p is typeof projects[0] => p !== undefined);
 
-  // Curate to last 3 experiences
-  const curatedExperiences = experiences.slice(0, 3);
+  // Curate to last 4 experiences
+  const curatedExperiences = experiences.slice(0, 4);
 
   return (
     <div className="flex flex-col gap-24">
       {/* Intro - High Impact Tagline */}
       <section className="animate-reveal reveal-0">
         <p className="text-2xl leading-relaxed text-zinc-900 dark:text-zinc-100 font-medium">
-          Senior Full Stack Engineer with 6+ years of experience architecting distributed Go services, 
-          high-concurrency Python backends, and performant React 19 interfaces. Specialist in asynchronous ETL pipelines and AI-driven development.
+          {aboutInfo.description[0]}
         </p>
       </section>
 
@@ -88,7 +87,13 @@ export default function Home() {
             <div key={index} className="flex flex-col gap-2">
               <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-4 group">
                 <span className="text-lg font-bold text-zinc-950 dark:text-zinc-50 transition-transform group-hover:translate-x-1 font-mono uppercase tracking-tight">
-                  {exp.company}
+                  {exp.href ? (
+                    <Link href={exp.href} target="_blank" className="link-underline">
+                      {exp.company}
+                    </Link>
+                  ) : (
+                    exp.company
+                  )}
                 </span>
                 <span className="text-xs text-zinc-400 dark:text-zinc-600 tabular-nums font-mono">
                   {exp.period}

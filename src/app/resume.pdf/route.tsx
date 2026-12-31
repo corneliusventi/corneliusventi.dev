@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   Document,
+  Font,
   Page,
   Text,
   View,
@@ -10,6 +11,7 @@ import {
 } from "@react-pdf/renderer";
 import {
   personalInfo,
+  aboutInfo,
   experiences,
   skillGroups,
   educations,
@@ -17,12 +19,15 @@ import {
   projects,
 } from "../resume";
 
+// Keep words whole so skills stay readable and searchable
+Font.registerHyphenationCallback((word) => [word]);
+
 const styles = StyleSheet.create({
   page: {
     flexDirection: "column",
     backgroundColor: "#FFFFFF",
-    paddingTop: 40,
-    paddingBottom: 40,
+    paddingTop: 32,
+    paddingBottom: 32,
     paddingHorizontal: 40,
     fontFamily: "Helvetica",
     fontSize: 9,
@@ -30,7 +35,7 @@ const styles = StyleSheet.create({
     color: "#09090b",
   },
   header: {
-    marginBottom: 20,
+    marginBottom: 4,
     display: "flex",
     flexDirection: "column",
   },
@@ -60,7 +65,7 @@ const styles = StyleSheet.create({
     fontFamily: "Courier",
   },
   section: {
-    marginTop: 20,
+    marginTop: 16,
   },
   sectionTitle: {
     fontSize: 8,
@@ -75,7 +80,7 @@ const styles = StyleSheet.create({
     paddingBottom: 4,
   },
   itemContainer: {
-    marginBottom: 14,
+    marginBottom: 11,
   },
   itemHeader: {
     flexDirection: "row",
@@ -88,7 +93,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: "bold",
     lineHeight: 1.3,
-    marginBottom: 2,
     textTransform: "uppercase",
   },
   itemMeta: {
@@ -130,13 +134,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#09090b",
   },
-  stackLine: {
-    fontSize: 8,
-    color: "#71717a",
-    fontFamily: "Courier",
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
-  },
 });
 
 const ResumePDF = () => (
@@ -146,13 +143,12 @@ const ResumePDF = () => (
     subject="Full Stack Engineer Resume"
     language="en"
   >
-    {/* Page 1: Intro and Experience */}
+    {/* Content flows across pages; individual entries are kept intact */}
     <Page size="A4" style={styles.page}>
       <View style={styles.header}>
         <Text style={styles.name}>{personalInfo.name}</Text>
         <Text style={styles.tagline}>
-          Senior Full Stack Engineer with 6+ years of experience architecting distributed Go services, 
-          high-concurrency Python backends, and performant React 19 interfaces. Specialist in asynchronous ETL pipelines and AI-driven development.
+          {aboutInfo.description[0]}
         </Text>
         <View style={styles.linksContainer}>
           <Link src={personalInfo.links.portfolio} style={styles.link}>
@@ -173,9 +169,20 @@ const ResumePDF = () => (
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Professional Experience</Text>
         {experiences.map((exp, index) => (
-          <View key={index} style={styles.itemContainer}>
+          <View key={index} style={styles.itemContainer} wrap={false}>
             <View style={styles.itemHeader}>
-              <Text style={[styles.itemTitle, { flex: 1 }]}>{exp.company}</Text>
+              <Text style={[styles.itemTitle, { flex: 1 }]}>
+                {exp.href ? (
+                  <Link
+                    src={exp.href}
+                    style={{ textDecoration: "none", color: "#09090b" }}
+                  >
+                    {exp.company}
+                  </Link>
+                ) : (
+                  exp.company
+                )}
+              </Text>
               <Text style={styles.itemMeta}>{exp.period}</Text>
             </View>
             <Text style={styles.itemSubtitle}>
@@ -198,23 +205,6 @@ const ResumePDF = () => (
         ))}
       </View>
 
-      <View
-        style={{
-          marginTop: "auto",
-          borderTopWidth: 0.5,
-          borderTopColor: "#f4f4f5",
-          paddingTop: 10,
-        }}
-      >
-        <Text style={styles.stackLine}>
-          Core Stack: TS / JS / GOLANG / PYTHON / REACT / NEXT.JS / NODE.JS /
-          AWS / DOCKER / REDIS
-        </Text>
-      </View>
-    </Page>
-
-    {/* Page 2: Skills, Projects, Education, and Certs */}
-    <Page size="A4" style={styles.page}>
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Technical Expertise</Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
@@ -235,17 +225,16 @@ const ResumePDF = () => (
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Selected Engineering Projects</Text>
         {projects.map((project, index) => (
-          <View key={index} style={styles.itemContainer}>
+          <View key={index} style={styles.itemContainer} wrap={false}>
             <View style={styles.itemHeader}>
-              <Link
-                src={project.href}
-                style={{ textDecoration: "none", color: "#09090b", flex: 1 }}
-              >
-                <Text style={[styles.itemTitle, { flex: 1 }]}>
+              <Text style={[styles.itemTitle, { flex: 1 }]}>
+                <Link
+                  src={project.href}
+                  style={{ textDecoration: "none", color: "#09090b" }}
+                >
                   {project.name}
-                </Text>
-              </Link>
-              <Text style={styles.itemMeta}>TECHNICAL CASE STUDY</Text>
+                </Link>
+              </Text>
             </View>
             <Text style={styles.achievement}>{project.description}</Text>
             <Text style={styles.techStack}>
@@ -285,14 +274,15 @@ const ResumePDF = () => (
           marginTop: "auto",
           borderTopWidth: 0.5,
           borderTopColor: "#f4f4f5",
-          paddingTop: 15,
+          paddingTop: 10,
         }}
+        wrap={false}
       >
         <Text
           style={[styles.itemMeta, { textAlign: "center", color: "#d4d4d8" }]}
         >
           © {new Date().getFullYear()} {personalInfo.name.toUpperCase()} •
-          SENIOR FULL STACK ENGINEER • TYPESET IN HELVETICA & COURIER
+          FULL STACK ENGINEER
         </Text>
       </View>
     </Page>
