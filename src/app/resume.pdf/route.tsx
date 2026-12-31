@@ -306,8 +306,10 @@ const ResumePDF = () => (
 );
 
 export async function GET() {
+  const resume = <ResumePDF />;
+
   try {
-    const pdfBuffer = await pdf(<ResumePDF />).toBuffer();
+    const pdfBuffer = await pdf(resume).toBuffer();
 
     return new NextResponse(pdfBuffer as unknown as BodyInit, {
       headers: {
