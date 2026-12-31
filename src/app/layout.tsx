@@ -152,7 +152,7 @@ export default function RootLayout({
             </nav>
             <div className="flex flex-col gap-4">
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-600">
-                Core Stack: TS / JS / GOLANG / PYTHON / REACT / NEXT.JS / NODE.JS / AWS / DOCKER / REDIS
+                Core Stack: TS / JS / GO / PYTHON / REACT / NEXT.JS / NODE.JS / AWS / DOCKER / REDIS
               </p>
               <p className="text-sm text-zinc-400 dark:text-zinc-600 font-mono tracking-tight uppercase">
                 &copy; {new Date().getFullYear()} {personalInfo.name}

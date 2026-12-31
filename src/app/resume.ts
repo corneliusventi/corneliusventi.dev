@@ -68,7 +68,7 @@ export const personalInfo: PersonalInfo = {
   headline:
     "Full Stack Engineer | 6+ Years | Go, Python, React | Remote",
   email: "cornelius@corneliusventi.dev",
-  location: "Global",
+  location: "Indonesia (UTC+7), open to remote",
   links: {
     portfolio: "https://corneliusventi.dev",
     resume: "https://corneliusventi.dev/resume.pdf",
@@ -86,7 +86,7 @@ export const aboutInfo: AboutInfo = {
   ],
   specializations: [
     "Distributed Systems",
-    "Golang",
+    "Go",
     "Python",
     "React",
     "Next.js",
@@ -104,11 +104,10 @@ export const projects: Project[] = [
       "A terminal app in Go for collecting and managing remote job postings. Fetches RSS feeds concurrently and stores jobs in SQLite for offline access.",
     href: "https://github.com/corneliusventi/jobsh",
     tech: [
-      "Golang",
+      "Go",
       "SQLite",
       "TUI",
       "Bubble Tea",
-      "Background Processing",
       "Rate Limiting",
     ],
   },
@@ -135,7 +134,7 @@ export const experiences: Experience[] = [
       "Built the dashboard, docs, and marketing site in Next.js, with Convex for data, Clerk for auth, and Polar for billing",
     ],
     technologies: [
-      "Golang",
+      "Go",
       "Redis",
       "TypeScript",
       "Next.js",
@@ -157,12 +156,11 @@ export const experiences: Experience[] = [
       "Automated lead collection and qualification, reducing manual research",
     ],
     technologies: [
-      "Golang",
+      "Go",
       "Google Maps API",
       "Apollo.io",
       "Google Sheets API",
       "Cursor",
-      "AI Development",
       "GitLab",
     ],
   },
@@ -207,7 +205,6 @@ export const experiences: Experience[] = [
       "Material UI",
       "AWS CloudWatch",
       "Microservices",
-      "Email Systems",
       "GitLab",
     ],
   },
@@ -226,7 +223,6 @@ export const experiences: Experience[] = [
       "Vuetify",
       "Vuex",
       "Laravel",
-      "E-commerce",
       "GitLab",
     ],
   },
@@ -248,7 +244,7 @@ export const experiences: Experience[] = [
 export const skillGroups: SkillGroup[] = [
   {
     category: "Backend & Systems",
-    skills: ["Golang", "Python", "Node.js", "Nest.js", "Flask", "TypeScript", "SQL"],
+    skills: ["Go (Golang)", "Python", "Node.js", "Nest.js", "Flask", "TypeScript", "SQL"],
   },
   {
     category: "Frontend & UX",

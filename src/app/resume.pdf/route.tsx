@@ -15,6 +15,7 @@ import {
   experiences,
   skillGroups,
   educations,
+  certificates,
   languages,
   projects,
 } from "../resume";
@@ -61,8 +62,12 @@ const styles = StyleSheet.create({
   link: {
     color: "#09090b",
     textDecoration: "none",
-    fontSize: 8,
-    fontFamily: "Courier",
+    fontSize: 9,
+  },
+  location: {
+    fontSize: 9,
+    color: "#52525b",
+    marginBottom: 4,
   },
   section: {
     marginTop: 16,
@@ -70,9 +75,8 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 8,
     fontWeight: "bold",
-    color: "#a1a1aa",
+    color: "#52525b",
     textTransform: "uppercase",
-    letterSpacing: 1.5,
     marginBottom: 10,
     fontFamily: "Courier",
     borderBottomWidth: 0.5,
@@ -97,7 +101,7 @@ const styles = StyleSheet.create({
   },
   itemMeta: {
     fontSize: 8,
-    color: "#a1a1aa",
+    color: "#52525b",
     fontFamily: "Courier",
     textAlign: "right",
   },
@@ -136,6 +140,8 @@ const styles = StyleSheet.create({
   },
 });
 
+const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
+
 const ResumePDF = () => (
   <Document
     title={`${personalInfo.name} - Resume`}
@@ -150,18 +156,19 @@ const ResumePDF = () => (
         <Text style={styles.tagline}>
           {aboutInfo.description[0]}
         </Text>
+        <Text style={styles.location}>{personalInfo.location}</Text>
         <View style={styles.linksContainer}>
           <Link src={personalInfo.links.portfolio} style={styles.link}>
-            PORTFOLIO
+            {displayUrl(personalInfo.links.portfolio)}
           </Link>
           <Link src={personalInfo.links.github} style={styles.link}>
-            GITHUB
+            {displayUrl(personalInfo.links.github)}
           </Link>
           <Link src={personalInfo.links.linkedin} style={styles.link}>
-            LINKEDIN
+            {displayUrl(personalInfo.links.linkedin)}
           </Link>
           <Link src={`mailto:${personalInfo.email}`} style={styles.link}>
-            {personalInfo.email.toUpperCase()}
+            {personalInfo.email}
           </Link>
         </View>
       </View>
@@ -267,6 +274,15 @@ const ResumePDF = () => (
             </View>
           ))}
         </View>
+      </View>
+
+      <View style={styles.section} wrap={false}>
+        <Text style={styles.sectionTitle}>Certifications</Text>
+        <Text style={styles.skillText}>
+          {certificates
+            .map((cert) => `${cert.title} (${cert.issuer}, ${cert.date})`)
+            .join(" • ")}
+        </Text>
       </View>
 
       <View
